@@ -1,5 +1,5 @@
 /* 離線快取。改動任何網站檔案後把 VERSION 加 1，使用者下次開啟就會更新。 */
-const VERSION = "v1", CACHE = "gsat-planner-" + VERSION;
+const VERSION = "v2", CACHE = "gsat-planner-" + VERSION;
 const FILES = ["./", "words.csv", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("gsat-planner-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
